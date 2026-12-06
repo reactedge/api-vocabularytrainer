@@ -1,0 +1,242 @@
+[
+  {
+    "english": "so long as",
+    "french": "du moment que"
+  },
+  {
+    "english": "provided that",
+    "french": "à condition que"
+  },
+  {
+    "english": "unless",
+    "french": "à moins que"
+  },
+  {
+    "english": "as soon as",
+    "french": "dès que"
+  },
+  {
+    "english": "while waiting for",
+    "french": "en attendant"
+  },
+  {
+    "english": "by the time we get there",
+    "french": "le temps qu'on y arrive"
+  },
+  {
+    "english": "once we're there",
+    "french": "une fois sur place"
+  },
+  {
+    "english": "up to now",
+    "french": "jusqu'à présent"
+  },
+  {
+    "english": "for the time being",
+    "french": "dans l'immédiat"
+  },
+  {
+    "english": "if necessary",
+    "french": "si besoin"
+  },
+  {
+    "english": "if all goes well",
+    "french": "si tout se passe bien"
+  },
+  {
+    "english": "if I remember correctly",
+    "french": "si je me souviens bien"
+  },
+  {
+    "english": "if I've understood correctly",
+    "french": "si j'ai bien compris"
+  },
+  {
+    "english": "as far as I know",
+    "french": "à ma connaissance"
+  },
+  {
+    "english": "in any case",
+    "french": "en tout cas"
+  },
+  {
+    "english": "in that case",
+    "french": "dans ce cas-là"
+  },
+  {
+    "english": "to be honest",
+    "french": "à vrai dire"
+  },
+  {
+    "english": "come to think of it",
+    "french": "à bien y réfléchir"
+  },
+  {
+    "english": "I expected that",
+    "french": "je m'y attendais"
+  },
+  {
+    "english": "I hadn't thought of that",
+    "french": "je n'y avais pas pensé"
+  },
+  {
+    "english": "that's what I was looking for",
+    "french": "c'est ce que je cherchais"
+  },
+  {
+    "english": "that suits me perfectly",
+    "french": "ça me convient parfaitement"
+  },
+  {
+    "english": "I'd be happy to",
+    "french": "ce serait avec plaisir"
+  },
+  {
+    "english": "would you mind waiting a moment?",
+    "french": "ça vous dérangerait d'attendre un instant ?"
+  },
+  {
+    "english": "could you let me know?",
+    "french": "pourriez-vous me tenir au courant ?"
+  },
+  {
+    "english": "I just wanted to make sure",
+    "french": "je voulais juste m'en assurer"
+  },
+  {
+    "english": "to work something out",
+    "french": "trouver une solution"
+  },
+  {
+    "english": "to manage on your own",
+    "french": "se débrouiller tout seul"
+  },
+  {
+    "english": "to get by in French",
+    "french": "se débrouiller en français"
+  },
+  {
+    "english": "to get used to something",
+    "french": "s'habituer à quelque chose"
+  },
+  {
+    "english": "to manage to do something in the end",
+    "french": "finir par y arriver"
+  },
+  {
+    "english": "to have trouble doing something",
+    "french": "avoir du mal à faire quelque chose"
+  },
+  {
+    "english": "to feel able to do something",
+    "french": "se sentir capable de faire quelque chose"
+  },
+  {
+    "english": "to decide to go ahead",
+    "french": "se décider à se lancer"
+  },
+  {
+    "english": "to be worth it",
+    "french": "valoir le coup"
+  },
+  {
+    "english": "to take something into account",
+    "french": "tenir compte de quelque chose"
+  },
+  {
+    "english": "to be able to do without it",
+    "french": "pouvoir s'en passer"
+  },
+  {
+    "english": "to deal with it",
+    "french": "s'en occuper"
+  },
+  {
+    "english": "to get back to someone",
+    "french": "recontacter quelqu'un"
+  },
+  {
+    "english": "to be in a position to help",
+    "french": "être en mesure d'aider"
+  },
+  {
+    "english": "to arrange to meet",
+    "french": "se donner rendez-vous"
+  },
+  {
+    "english": "to bring an appointment forward",
+    "french": "avancer un rendez-vous"
+  },
+  {
+    "english": "depending on availability",
+    "french": "en fonction des disponibilités"
+  },
+  {
+    "english": "subject to availability",
+    "french": "sous réserve de disponibilité"
+  },
+  {
+    "english": "to make a stop on the way",
+    "french": "faire une halte en chemin"
+  },
+  {
+    "english": "to go out of your way",
+    "french": "faire un détour"
+  },
+  {
+    "english": "to catch the next connection",
+    "french": "prendre la prochaine correspondance"
+  },
+  {
+    "english": "the train has been cancelled",
+    "french": "le train a été supprimé"
+  },
+  {
+    "english": "there are no seats left",
+    "french": "il ne reste plus de places"
+  },
+  {
+    "english": "to get a refund",
+    "french": "se faire rembourser"
+  },
+  {
+    "english": "to exchange an item",
+    "french": "faire un échange"
+  },
+  {
+    "english": "the receipt is needed",
+    "french": "il faut le ticket de caisse"
+  },
+  {
+    "english": "service is included",
+    "french": "le service est compris"
+  },
+  {
+    "english": "to split the bill",
+    "french": "partager l'addition"
+  },
+  {
+    "english": "could you put it aside for me?",
+    "french": "pourriez-vous me le mettre de côté ?"
+  },
+  {
+    "english": "this item is out of stock",
+    "french": "cet article est en rupture de stock"
+  },
+  {
+    "english": "roadworks are in progress",
+    "french": "des travaux sont en cours"
+  },
+  {
+    "english": "access is restricted to residents",
+    "french": "l'accès est réservé aux riverains"
+  },
+  {
+    "english": "the opening hours may change",
+    "french": "les horaires sont susceptibles de changer"
+  },
+  {
+    "english": "the shop is closed until further notice",
+    "french": "le magasin est fermé jusqu'à nouvel ordre"
+  }
+]
