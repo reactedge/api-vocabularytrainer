@@ -36,8 +36,14 @@ valid; unreadable, malformed, structurally invalid, or empty data returns HTTP
 | Method | Path | Result |
 | --- | --- | --- |
 | GET | `/status` | `{ "status": "ok" }` |
-| GET | `/words/random` | One `{ "english": string, "french": string }` record |
+| GET | `/words/random` | One word pair from the configured default file |
+| GET | `/words/random?version=v1` | One word pair from the requested versioned data file |
 | GET | `/v2/words/random?level=beginner` | One word pair from the requested difficulty pool in `words.v2.json` |
+
+`/words/random` accepts a numeric version such as `v1` or `v3` and selects
+`cdn/vocabularytrainer/words.<version>.json`. `VOCABULARYTRAINER_WORDS_FILE`
+applies only when `version` is omitted. Invalid versions return HTTP 400 with
+`error.code` set to `invalid_version`.
 
 The v2 route requires `beginner`, `intermediate`, or `advanced`. Missing or
 invalid values return HTTP 400 with `error.code` set to `invalid_level`.

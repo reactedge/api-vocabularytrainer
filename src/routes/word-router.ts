@@ -4,7 +4,11 @@ import type {WordStore} from '../model/words/word-store';
 import {createRouteOperationMiddleware} from '../observability/request-operation-middleware';
 
 export function setupWordRoutes(app: Application): void {
-    const handler = new WordHandler(app.locals.wordStore as WordStore, app.locals.wordStoreV2 as WordStore);
+    const handler = new WordHandler(
+        app.locals.wordStore as WordStore,
+        app.locals.wordStoreV2 as WordStore,
+        app.locals.wordsDirectory as string,
+    );
     const legacyOperation = createRouteOperationMiddleware('vocabularytrainer.words.random');
     const v2Operation = createRouteOperationMiddleware('vocabularytrainer.words.v2.random');
 
