@@ -1,5 +1,6 @@
 import type {Request, Response} from 'express';
-import type {WordStore} from '../model/words/word-store';
+import path from 'node:path';
+import {WordStore} from '../model/words/word-store';
 import type {VocabularyLevel} from '../model/words/types';
 import {isVocabularyLevel, VocabularyDataError} from '../model/words/types';
 import type {Operation} from '../observability/operation';
@@ -8,10 +9,25 @@ export class WordHandler {
     constructor(
         private readonly wordStore: WordStore,
         private readonly wordStoreV2: WordStore,
+        private readonly wordsDirectory: string,
     ) {}
 
-    random = (_req: Request, res: Response): Promise<void> =>
-        this.sendRandomWord(res, this.wordStore);
+    random = (req: Request, res: Response): Promise<void> => {
+        const {version} = req.query;
+        if (version !== undefined && !isVocabularyVersion(version)) {
+            const operation = res.locals.routeOperation as Operation;
+            operation.complete(400);
+            res.status(400).json({
+                error: {
+                    code: 'invalid_version',
+                    message: 'Version must use the format v1, v2, or another numeric version.',
+                },
+            });
+            return Promise.resolve();
+        }
+        const store = version === undefined ? this.wordStore : this.storeForVersion(version);
+        return this.sendRandomWord(res, store);
+    };
 
     randomV2 = async (req: Request, res: Response): Promise<void> => {
         const {level} = req.query;
@@ -51,4 +67,13 @@ export class WordHandler {
             error: {code: 'internal_error', message: 'Unable to retrieve a vocabulary word.'},
         });
     }
+
+    private storeForVersion(version: string): WordStore {
+        if (version === 'v2') return this.wordStoreV2;
+        return new WordStore(path.join(this.wordsDirectory, `words.${version}.json`));
+    }
+}
+
+function isVocabularyVersion(value: unknown): value is string {
+    return typeof value === 'string' && /^v\d+$/.test(value);
 }

@@ -9,6 +9,7 @@ import {createRequestOperationMiddleware} from '../../observability/request-oper
 export async function initialiseApp(app: Application): Promise<void> {
     app.locals.wordStore = new WordStore(config.wordsFile);
     app.locals.wordStoreV2 = new WordStore(config.wordsV2File);
+    app.locals.wordsDirectory = config.wordsDirectory;
     setupTelemetry(app);
     app.use(createRequestOperationMiddleware('vocabularytrainer.request'));
     setupAccess(app);

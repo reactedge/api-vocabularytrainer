@@ -15,6 +15,7 @@ export const config = {
     wordsFile: path.isAbsolute(configuredWordsFile)
         ? configuredWordsFile
         : path.resolve(serviceDirectory, configuredWordsFile),
+    wordsDirectory: path.resolve(serviceDirectory, 'cdn/vocabularytrainer'),
     wordsV2File: path.resolve(serviceDirectory, 'cdn/vocabularytrainer/words.v2.json'),
     route: {servicePrefix: ''},
     observability: {
