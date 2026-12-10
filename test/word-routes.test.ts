@@ -5,9 +5,8 @@ import type {AddressInfo} from 'node:net';
 import test from 'node:test';
 import express from 'express';
 
-test('an explicit v1 request uses the bundled v1 data when the default is v2', async t => {
+test('word routes use their bundled datasets', async t => {
     t.mock.method(Math, 'random', () => 0);
-    process.env.VOCABULARYTRAINER_WORDS_FILE = 'cdn/vocabularytrainer/words.v2.json';
     const {initialiseApp} = await import('../src/lib/initilisers');
     const app = express();
     await initialiseApp(app);
@@ -15,12 +14,18 @@ test('an explicit v1 request uses the bundled v1 data when the default is v2', a
     t.after(() => server.close());
     await once(server, 'listening');
     const {port} = server.address() as AddressInfo;
-    const endpoint = `http://127.0.0.1:${port}/words/random`;
+    const origin = `http://127.0.0.1:${port}`;
 
-    for (const [query, version] of [['?version=v1', 'v1'], ['', 'v2']]) {
-        const dataFile = new URL(`../cdn/vocabularytrainer/words.${version}.json`, import.meta.url);
+    const requests = [
+        ['/word-route-per-level?version=v1', 'words.v1.json'],
+        ['/word-route-per-level?version=v3', 'words.v3.json'],
+        ['/word-route-per-level?version=v4', 'words.v4.json'],
+        ['/word-route-multi-levels?level=beginner', 'word.multi.json'],
+    ];
+    for (const [endpoint, filename] of requests) {
+        const dataFile = new URL(`../cdn/vocabularytrainer/${filename}`, import.meta.url);
         const [{english, french}] = JSON.parse(await readFile(dataFile, 'utf8'));
-        const response = await fetch(`${endpoint}${query}`);
+        const response = await fetch(`${origin}${endpoint}`);
         assert.equal(response.status, 200);
         assert.deepEqual(await response.json(), {english: english.trim(), french: french.trim()});
     }
