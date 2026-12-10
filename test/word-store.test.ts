@@ -67,7 +67,7 @@ test('reports unreadable data files', async () => {
 });
 
 test('selects the first and last eligible record for each cumulative v2 level', async () => {
-    const dataFile = new URL('../cdn/vocabularytrainer/words.v2.json', import.meta.url);
+    const dataFile = new URL('../cdn/vocabularytrainer/word.multi.json', import.meta.url);
     const records: { english: string; french: string }[] = JSON.parse(await readFile(dataFile, 'utf8'));
     const first = new WordStore(fileURLToPath(dataFile), () => 0);
     const last = new WordStore(fileURLToPath(dataFile), () => 0.99999);

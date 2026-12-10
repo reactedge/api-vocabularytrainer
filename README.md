@@ -20,15 +20,24 @@ port. `FRONTEND_URL` is a comma-separated list of allowed browser origins;
 
 ## Word data
 
-The default data file is
-`cdn/vocabularytrainer/words.v1.json`. Set
-`VOCABULARYTRAINER_WORDS_FILE` to an absolute file path or a path relative to
-the service directory to use another JSON file. The file must be a non-empty
-JSON array; every record must contain non-empty string properties `english`
-and `french`. The service validates the complete file on each request and
-selects one entry uniformly at random. File edits are therefore picked up on
-the next request without restarting the service. Keep the file available and
-valid; unreadable, malformed, structurally invalid, or empty data returns HTTP
+The datasets live in `cdn/vocabularytrainer/`.
+
+| Version | Dataset | Vocabulary |
+| --- | --- | --- |
+| `v1` | `words.v1.json` | Beginner |
+| `v3` | `words.v3.json` | Intermediate, derived from ranks 251–600 |
+| `v4` | `words.v4.json` | Advanced, derived from ranks 601–1000 |
+| Multi-level | `word.multi.json` | Ranked words for all three difficulty pools |
+
+To make a version available, add its `words.vN.json` file to that directory.
+For example, `words.v2.json` enables single-level `v2`. A valid version with
+a missing file returns HTTP 503 with `error.code` set to `unreadable`.
+
+Each file must be a non-empty
+JSON array of records with non-empty `english` and `french` strings. The
+multi-level file also requires a positive integer `rank` on each record. The
+service reads and validates the selected file on each request, so file edits
+take effect without a restart. Unreadable, invalid, or empty data returns HTTP
 503 with an `error.code` of `unreadable`, `invalid`, or `empty`.
 
 ## API
@@ -36,21 +45,18 @@ valid; unreadable, malformed, structurally invalid, or empty data returns HTTP
 | Method | Path | Result |
 | --- | --- | --- |
 | GET | `/status` | `{ "status": "ok" }` |
-| GET | `/words/random` | One word pair from the configured default file |
-| GET | `/words/random?version=v1` | One word pair from the requested versioned data file |
-| GET | `/v2/words/random?level=beginner` | One word pair from the requested difficulty pool in `words.v2.json` |
+| GET | `/word-route-per-level?version=v1` | One word pair from the file for the requested version |
+| GET | `/word-route-multi-levels?level=beginner` | One word pair from the selected difficulty pool in `word.multi.json` |
 
-`/words/random` accepts a numeric version such as `v1` or `v3` and selects
-`cdn/vocabularytrainer/words.<version>.json`. `VOCABULARYTRAINER_WORDS_FILE`
-applies only when `version` is omitted. Invalid versions return HTTP 400 with
-`error.code` set to `invalid_version`.
+Both routes return `{ "english": string, "french": string }`. The per-level
+route requires a `version` written as `v` followed by a positive integer
+without leading zeros. The multi-level route requires a `level` of
+`beginner`, `intermediate`, or `advanced`. Beginner uses ranks 1–250,
+Intermediate uses ranks 1–600, and Advanced uses the entire file. Rank 1 is
+the most frequent word. Missing or invalid selectors return HTTP 400 with
+`error.code` set to `invalid_level`.
 
-The v2 route requires `beginner`, `intermediate`, or `advanced`. Missing or
-invalid values return HTTP 400 with `error.code` set to `invalid_level`.
-Beginner uses frequency ranks 1–250, Intermediate uses ranks 1–600, and
-Advanced uses the entire file. Rank 1 is the most frequent word.
-
-The widget uses the same level for every card request within a game and handles
+The widget uses the same version or level for every card in a game and handles
 card flipping, timing, answer choices, scoring, and the completion achievement.
 
 ## Checks
@@ -62,4 +68,4 @@ npm test
 
 Run `lizard -C 10 -w src` to check function complexity.
 For a startup check, run the service and request
-`http://127.0.0.1:8000/words/random`.
+`http://127.0.0.1:8000/word-route-per-level?version=v1`.

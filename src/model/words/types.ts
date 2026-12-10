@@ -11,10 +11,6 @@ export const RANK_CUTOFF_BY_LEVEL = {
 
 export type VocabularyLevel = keyof typeof RANK_CUTOFF_BY_LEVEL;
 
-export function isVocabularyLevel(value: unknown): value is VocabularyLevel {
-    return typeof value === 'string' && Object.hasOwn(RANK_CUTOFF_BY_LEVEL, value);
-}
-
 export type VocabularyDataErrorCode = 'unreadable' | 'invalid' | 'empty';
 
 export class VocabularyDataError extends Error {

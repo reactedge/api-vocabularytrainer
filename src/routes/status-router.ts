@@ -6,7 +6,7 @@ import type {Operation} from '../observability/operation';
 
 export function setupStatusRoutes(app: Application): void {
     const router = express.Router();
-    router.use(corsOptions());
+    router.use('/status', corsOptions());
     router.get('/status', createRouteOperationMiddleware('vocabularytrainer.status'), status);
     app.use(router);
 }

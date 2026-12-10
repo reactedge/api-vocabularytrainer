@@ -46,7 +46,7 @@ export class WordDataset {
     }
 
     private wordsForLevel(records: readonly unknown[], level: VocabularyLevel): VocabularyWord[] {
-        // In words.v2.json, rank 1 is the most frequent word.
+        // Rank 1 is the most frequent word.
         const cutoff = RANK_CUTOFF_BY_LEVEL[level];
         const eligibleWords = records.map((record, index) => ({
             word: this.validateWord(record, index),
